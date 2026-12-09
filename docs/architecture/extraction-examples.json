@@ -1,0 +1,2705 @@
+{
+  "description": "Synthetic design fixtures, not evaluation labels or prompt examples. Schema failures skip business rules.",
+  "threshold": 0.9,
+  "cases": [
+    {
+      "name": "valid",
+      "candidate": {
+        "schemaVersion": "folio-extraction-v1",
+        "supplier": {
+          "value": "Synthetic Sample Supplies",
+          "confidence": 0.95
+        },
+        "invoiceNumber": {
+          "value": "00042-A",
+          "confidence": 0.95
+        },
+        "issueDate": {
+          "value": "2026-12-01",
+          "confidence": 0.95
+        },
+        "dueDate": {
+          "value": "2026-12-31",
+          "confidence": 0.95
+        },
+        "currency": {
+          "value": "USD",
+          "confidence": 0.95
+        },
+        "lineItems": [
+          {
+            "description": {
+              "value": "Sample paper",
+              "confidence": 0.95
+            },
+            "quantity": {
+              "value": "2",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "40.00",
+              "confidence": 0.95
+            }
+          },
+          {
+            "description": {
+              "value": "Sample folders",
+              "confidence": 0.95
+            },
+            "quantity": {
+              "value": "3",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "60.00",
+              "confidence": 0.95
+            }
+          }
+        ],
+        "subtotal": {
+          "value": "100.00",
+          "confidence": 0.95
+        },
+        "tax": {
+          "value": "10.00",
+          "confidence": 0.95
+        },
+        "total": {
+          "value": "110.00",
+          "confidence": 0.95
+        }
+      },
+      "expected": {
+        "schemaValid": true,
+        "ruleCodes": [],
+        "issuePath": null,
+        "tier1": "APPROVED",
+        "tier2": "APPROVED",
+        "reviewApproval": "ALLOW_WITH_AUDIT"
+      }
+    },
+    {
+      "name": "inclusive-total-tolerance",
+      "candidate": {
+        "schemaVersion": "folio-extraction-v1",
+        "supplier": {
+          "value": "Synthetic Sample Supplies",
+          "confidence": 0.95
+        },
+        "invoiceNumber": {
+          "value": "00042-A",
+          "confidence": 0.95
+        },
+        "issueDate": {
+          "value": "2026-12-01",
+          "confidence": 0.95
+        },
+        "dueDate": {
+          "value": "2026-12-31",
+          "confidence": 0.95
+        },
+        "currency": {
+          "value": "USD",
+          "confidence": 0.95
+        },
+        "lineItems": [
+          {
+            "description": {
+              "value": "Sample paper",
+              "confidence": 0.95
+            },
+            "quantity": {
+              "value": "2",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "40.00",
+              "confidence": 0.95
+            }
+          },
+          {
+            "description": {
+              "value": "Sample folders",
+              "confidence": 0.95
+            },
+            "quantity": {
+              "value": "3",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "60.00",
+              "confidence": 0.95
+            }
+          }
+        ],
+        "subtotal": {
+          "value": "100.00",
+          "confidence": 0.95
+        },
+        "tax": {
+          "value": "10.00",
+          "confidence": 0.95
+        },
+        "total": {
+          "value": "110.01",
+          "confidence": 0.95
+        }
+      },
+      "expected": {
+        "schemaValid": true,
+        "ruleCodes": [],
+        "issuePath": null,
+        "tier1": "APPROVED",
+        "tier2": "APPROVED",
+        "reviewApproval": "ALLOW_WITH_AUDIT"
+      }
+    },
+    {
+      "name": "beyond-total-tolerance",
+      "candidate": {
+        "schemaVersion": "folio-extraction-v1",
+        "supplier": {
+          "value": "Synthetic Sample Supplies",
+          "confidence": 0.95
+        },
+        "invoiceNumber": {
+          "value": "00042-A",
+          "confidence": 0.95
+        },
+        "issueDate": {
+          "value": "2026-12-01",
+          "confidence": 0.95
+        },
+        "dueDate": {
+          "value": "2026-12-31",
+          "confidence": 0.95
+        },
+        "currency": {
+          "value": "USD",
+          "confidence": 0.95
+        },
+        "lineItems": [
+          {
+            "description": {
+              "value": "Sample paper",
+              "confidence": 0.95
+            },
+            "quantity": {
+              "value": "2",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "40.00",
+              "confidence": 0.95
+            }
+          },
+          {
+            "description": {
+              "value": "Sample folders",
+              "confidence": 0.95
+            },
+            "quantity": {
+              "value": "3",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "60.00",
+              "confidence": 0.95
+            }
+          }
+        ],
+        "subtotal": {
+          "value": "100.00",
+          "confidence": 0.95
+        },
+        "tax": {
+          "value": "10.00",
+          "confidence": 0.95
+        },
+        "total": {
+          "value": "110.02",
+          "confidence": 0.95
+        }
+      },
+      "expected": {
+        "schemaValid": true,
+        "ruleCodes": [
+          "A2"
+        ],
+        "issuePath": "/total/value",
+        "tier1": "TIER_2",
+        "tier2": "NEEDS_REVIEW",
+        "reviewApproval": "REJECT"
+      }
+    },
+    {
+      "name": "wrong-subtotal",
+      "candidate": {
+        "schemaVersion": "folio-extraction-v1",
+        "supplier": {
+          "value": "Synthetic Sample Supplies",
+          "confidence": 0.95
+        },
+        "invoiceNumber": {
+          "value": "00042-A",
+          "confidence": 0.95
+        },
+        "issueDate": {
+          "value": "2026-12-01",
+          "confidence": 0.95
+        },
+        "dueDate": {
+          "value": "2026-12-31",
+          "confidence": 0.95
+        },
+        "currency": {
+          "value": "USD",
+          "confidence": 0.95
+        },
+        "lineItems": [
+          {
+            "description": {
+              "value": "Sample paper",
+              "confidence": 0.95
+            },
+            "quantity": {
+              "value": "2",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "40.00",
+              "confidence": 0.95
+            }
+          },
+          {
+            "description": {
+              "value": "Sample folders",
+              "confidence": 0.95
+            },
+            "quantity": {
+              "value": "3",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "60.00",
+              "confidence": 0.95
+            }
+          }
+        ],
+        "subtotal": {
+          "value": "99.00",
+          "confidence": 0.95
+        },
+        "tax": {
+          "value": "10.00",
+          "confidence": 0.95
+        },
+        "total": {
+          "value": "109.00",
+          "confidence": 0.95
+        }
+      },
+      "expected": {
+        "schemaValid": true,
+        "ruleCodes": [
+          "A1"
+        ],
+        "issuePath": "/subtotal/value",
+        "tier1": "TIER_2",
+        "tier2": "NEEDS_REVIEW",
+        "reviewApproval": "REJECT"
+      }
+    },
+    {
+      "name": "reversed-dates",
+      "candidate": {
+        "schemaVersion": "folio-extraction-v1",
+        "supplier": {
+          "value": "Synthetic Sample Supplies",
+          "confidence": 0.95
+        },
+        "invoiceNumber": {
+          "value": "00042-A",
+          "confidence": 0.95
+        },
+        "issueDate": {
+          "value": "2026-12-01",
+          "confidence": 0.95
+        },
+        "dueDate": {
+          "value": "2026-11-30",
+          "confidence": 0.95
+        },
+        "currency": {
+          "value": "USD",
+          "confidence": 0.95
+        },
+        "lineItems": [
+          {
+            "description": {
+              "value": "Sample paper",
+              "confidence": 0.95
+            },
+            "quantity": {
+              "value": "2",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "40.00",
+              "confidence": 0.95
+            }
+          },
+          {
+            "description": {
+              "value": "Sample folders",
+              "confidence": 0.95
+            },
+            "quantity": {
+              "value": "3",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "60.00",
+              "confidence": 0.95
+            }
+          }
+        ],
+        "subtotal": {
+          "value": "100.00",
+          "confidence": 0.95
+        },
+        "tax": {
+          "value": "10.00",
+          "confidence": 0.95
+        },
+        "total": {
+          "value": "110.00",
+          "confidence": 0.95
+        }
+      },
+      "expected": {
+        "schemaValid": true,
+        "ruleCodes": [
+          "D2"
+        ],
+        "issuePath": "/dueDate/value",
+        "tier1": "TIER_2",
+        "tier2": "NEEDS_REVIEW",
+        "reviewApproval": "REJECT"
+      }
+    },
+    {
+      "name": "missing-due-date",
+      "candidate": {
+        "schemaVersion": "folio-extraction-v1",
+        "supplier": {
+          "value": "Synthetic Sample Supplies",
+          "confidence": 0.95
+        },
+        "invoiceNumber": {
+          "value": "00042-A",
+          "confidence": 0.95
+        },
+        "issueDate": {
+          "value": "2026-12-01",
+          "confidence": 0.95
+        },
+        "dueDate": {
+          "value": null,
+          "confidence": 0
+        },
+        "currency": {
+          "value": "USD",
+          "confidence": 0.95
+        },
+        "lineItems": [
+          {
+            "description": {
+              "value": "Sample paper",
+              "confidence": 0.95
+            },
+            "quantity": {
+              "value": "2",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "40.00",
+              "confidence": 0.95
+            }
+          },
+          {
+            "description": {
+              "value": "Sample folders",
+              "confidence": 0.95
+            },
+            "quantity": {
+              "value": "3",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "60.00",
+              "confidence": 0.95
+            }
+          }
+        ],
+        "subtotal": {
+          "value": "100.00",
+          "confidence": 0.95
+        },
+        "tax": {
+          "value": "10.00",
+          "confidence": 0.95
+        },
+        "total": {
+          "value": "110.00",
+          "confidence": 0.95
+        }
+      },
+      "expected": {
+        "schemaValid": true,
+        "ruleCodes": [
+          "R1"
+        ],
+        "issuePath": "/dueDate/value",
+        "tier1": "TIER_2",
+        "tier2": "NEEDS_REVIEW",
+        "reviewApproval": "REJECT"
+      }
+    },
+    {
+      "name": "invalid-calendar-date",
+      "candidate": {
+        "schemaVersion": "folio-extraction-v1",
+        "supplier": {
+          "value": "Synthetic Sample Supplies",
+          "confidence": 0.95
+        },
+        "invoiceNumber": {
+          "value": "00042-A",
+          "confidence": 0.95
+        },
+        "issueDate": {
+          "value": "2026-02-30",
+          "confidence": 0.95
+        },
+        "dueDate": {
+          "value": "2026-12-31",
+          "confidence": 0.95
+        },
+        "currency": {
+          "value": "USD",
+          "confidence": 0.95
+        },
+        "lineItems": [
+          {
+            "description": {
+              "value": "Sample paper",
+              "confidence": 0.95
+            },
+            "quantity": {
+              "value": "2",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "40.00",
+              "confidence": 0.95
+            }
+          },
+          {
+            "description": {
+              "value": "Sample folders",
+              "confidence": 0.95
+            },
+            "quantity": {
+              "value": "3",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "60.00",
+              "confidence": 0.95
+            }
+          }
+        ],
+        "subtotal": {
+          "value": "100.00",
+          "confidence": 0.95
+        },
+        "tax": {
+          "value": "10.00",
+          "confidence": 0.95
+        },
+        "total": {
+          "value": "110.00",
+          "confidence": 0.95
+        }
+      },
+      "expected": {
+        "schemaValid": false,
+        "ruleCodes": [
+          "S1"
+        ],
+        "issuePath": "/issueDate/value",
+        "tier1": "TIER_2",
+        "tier2": "NEEDS_REVIEW",
+        "reviewApproval": "REJECT"
+      }
+    },
+    {
+      "name": "numeric-money",
+      "candidate": {
+        "schemaVersion": "folio-extraction-v1",
+        "supplier": {
+          "value": "Synthetic Sample Supplies",
+          "confidence": 0.95
+        },
+        "invoiceNumber": {
+          "value": "00042-A",
+          "confidence": 0.95
+        },
+        "issueDate": {
+          "value": "2026-12-01",
+          "confidence": 0.95
+        },
+        "dueDate": {
+          "value": "2026-12-31",
+          "confidence": 0.95
+        },
+        "currency": {
+          "value": "USD",
+          "confidence": 0.95
+        },
+        "lineItems": [
+          {
+            "description": {
+              "value": "Sample paper",
+              "confidence": 0.95
+            },
+            "quantity": {
+              "value": "2",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "40.00",
+              "confidence": 0.95
+            }
+          },
+          {
+            "description": {
+              "value": "Sample folders",
+              "confidence": 0.95
+            },
+            "quantity": {
+              "value": "3",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "60.00",
+              "confidence": 0.95
+            }
+          }
+        ],
+        "subtotal": {
+          "value": "100.00",
+          "confidence": 0.95
+        },
+        "tax": {
+          "value": "10.00",
+          "confidence": 0.95
+        },
+        "total": {
+          "value": 110,
+          "confidence": 0.95
+        }
+      },
+      "expected": {
+        "schemaValid": false,
+        "ruleCodes": [
+          "S1"
+        ],
+        "issuePath": "/total/value",
+        "tier1": "TIER_2",
+        "tier2": "NEEDS_REVIEW",
+        "reviewApproval": "REJECT"
+      }
+    },
+    {
+      "name": "missing-confidence",
+      "candidate": {
+        "schemaVersion": "folio-extraction-v1",
+        "supplier": {
+          "value": "Synthetic Sample Supplies",
+          "confidence": 0.95
+        },
+        "invoiceNumber": {
+          "value": "00042-A",
+          "confidence": 0.95
+        },
+        "issueDate": {
+          "value": "2026-12-01",
+          "confidence": 0.95
+        },
+        "dueDate": {
+          "value": "2026-12-31",
+          "confidence": 0.95
+        },
+        "currency": {
+          "value": "USD",
+          "confidence": 0.95
+        },
+        "lineItems": [
+          {
+            "description": {
+              "value": "Sample paper",
+              "confidence": 0.95
+            },
+            "quantity": {
+              "value": "2",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "40.00"
+            }
+          },
+          {
+            "description": {
+              "value": "Sample folders",
+              "confidence": 0.95
+            },
+            "quantity": {
+              "value": "3",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "60.00",
+              "confidence": 0.95
+            }
+          }
+        ],
+        "subtotal": {
+          "value": "100.00",
+          "confidence": 0.95
+        },
+        "tax": {
+          "value": "10.00",
+          "confidence": 0.95
+        },
+        "total": {
+          "value": "110.00",
+          "confidence": 0.95
+        }
+      },
+      "expected": {
+        "schemaValid": false,
+        "ruleCodes": [
+          "S1"
+        ],
+        "issuePath": "/lineItems/0/amount/confidence",
+        "tier1": "TIER_2",
+        "tier2": "NEEDS_REVIEW",
+        "reviewApproval": "REJECT"
+      }
+    },
+    {
+      "name": "out-of-range-confidence",
+      "candidate": {
+        "schemaVersion": "folio-extraction-v1",
+        "supplier": {
+          "value": "Synthetic Sample Supplies",
+          "confidence": 1.01
+        },
+        "invoiceNumber": {
+          "value": "00042-A",
+          "confidence": 0.95
+        },
+        "issueDate": {
+          "value": "2026-12-01",
+          "confidence": 0.95
+        },
+        "dueDate": {
+          "value": "2026-12-31",
+          "confidence": 0.95
+        },
+        "currency": {
+          "value": "USD",
+          "confidence": 0.95
+        },
+        "lineItems": [
+          {
+            "description": {
+              "value": "Sample paper",
+              "confidence": 0.95
+            },
+            "quantity": {
+              "value": "2",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "40.00",
+              "confidence": 0.95
+            }
+          },
+          {
+            "description": {
+              "value": "Sample folders",
+              "confidence": 0.95
+            },
+            "quantity": {
+              "value": "3",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "60.00",
+              "confidence": 0.95
+            }
+          }
+        ],
+        "subtotal": {
+          "value": "100.00",
+          "confidence": 0.95
+        },
+        "tax": {
+          "value": "10.00",
+          "confidence": 0.95
+        },
+        "total": {
+          "value": "110.00",
+          "confidence": 0.95
+        }
+      },
+      "expected": {
+        "schemaValid": false,
+        "ruleCodes": [
+          "S1"
+        ],
+        "issuePath": "/supplier/confidence",
+        "tier1": "TIER_2",
+        "tier2": "NEEDS_REVIEW",
+        "reviewApproval": "REJECT"
+      }
+    },
+    {
+      "name": "unknown-property",
+      "candidate": {
+        "schemaVersion": "folio-extraction-v1",
+        "supplier": {
+          "value": "Synthetic Sample Supplies",
+          "confidence": 0.95
+        },
+        "invoiceNumber": {
+          "value": "00042-A",
+          "confidence": 0.95
+        },
+        "issueDate": {
+          "value": "2026-12-01",
+          "confidence": 0.95
+        },
+        "dueDate": {
+          "value": "2026-12-31",
+          "confidence": 0.95
+        },
+        "currency": {
+          "value": "USD",
+          "confidence": 0.95
+        },
+        "lineItems": [
+          {
+            "description": {
+              "value": "Sample paper",
+              "confidence": 0.95
+            },
+            "quantity": {
+              "value": "2",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "40.00",
+              "confidence": 0.95
+            }
+          },
+          {
+            "description": {
+              "value": "Sample folders",
+              "confidence": 0.95
+            },
+            "quantity": {
+              "value": "3",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "60.00",
+              "confidence": 0.95
+            }
+          }
+        ],
+        "subtotal": {
+          "value": "100.00",
+          "confidence": 0.95
+        },
+        "tax": {
+          "value": "10.00",
+          "confidence": 0.95
+        },
+        "total": {
+          "value": "110.00",
+          "confidence": 0.95
+        },
+        "extra": "unexpected"
+      },
+      "expected": {
+        "schemaValid": false,
+        "ruleCodes": [
+          "S1"
+        ],
+        "issuePath": "/extra",
+        "tier1": "TIER_2",
+        "tier2": "NEEDS_REVIEW",
+        "reviewApproval": "REJECT"
+      }
+    },
+    {
+      "name": "unsupported-currency",
+      "candidate": {
+        "schemaVersion": "folio-extraction-v1",
+        "supplier": {
+          "value": "Synthetic Sample Supplies",
+          "confidence": 0.95
+        },
+        "invoiceNumber": {
+          "value": "00042-A",
+          "confidence": 0.95
+        },
+        "issueDate": {
+          "value": "2026-12-01",
+          "confidence": 0.95
+        },
+        "dueDate": {
+          "value": "2026-12-31",
+          "confidence": 0.95
+        },
+        "currency": {
+          "value": "ZZZ",
+          "confidence": 0.95
+        },
+        "lineItems": [
+          {
+            "description": {
+              "value": "Sample paper",
+              "confidence": 0.95
+            },
+            "quantity": {
+              "value": "2",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "40.00",
+              "confidence": 0.95
+            }
+          },
+          {
+            "description": {
+              "value": "Sample folders",
+              "confidence": 0.95
+            },
+            "quantity": {
+              "value": "3",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "60.00",
+              "confidence": 0.95
+            }
+          }
+        ],
+        "subtotal": {
+          "value": "100.00",
+          "confidence": 0.95
+        },
+        "tax": {
+          "value": "10.00",
+          "confidence": 0.95
+        },
+        "total": {
+          "value": "110.00",
+          "confidence": 0.95
+        }
+      },
+      "expected": {
+        "schemaValid": false,
+        "ruleCodes": [
+          "S1"
+        ],
+        "issuePath": "/currency/value",
+        "tier1": "TIER_2",
+        "tier2": "NEEDS_REVIEW",
+        "reviewApproval": "REJECT"
+      }
+    },
+    {
+      "name": "excess-currency-scale",
+      "candidate": {
+        "schemaVersion": "folio-extraction-v1",
+        "supplier": {
+          "value": "Synthetic Sample Supplies",
+          "confidence": 0.95
+        },
+        "invoiceNumber": {
+          "value": "00042-A",
+          "confidence": 0.95
+        },
+        "issueDate": {
+          "value": "2026-12-01",
+          "confidence": 0.95
+        },
+        "dueDate": {
+          "value": "2026-12-31",
+          "confidence": 0.95
+        },
+        "currency": {
+          "value": "USD",
+          "confidence": 0.95
+        },
+        "lineItems": [
+          {
+            "description": {
+              "value": "Sample paper",
+              "confidence": 0.95
+            },
+            "quantity": {
+              "value": "2",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "40.00",
+              "confidence": 0.95
+            }
+          },
+          {
+            "description": {
+              "value": "Sample folders",
+              "confidence": 0.95
+            },
+            "quantity": {
+              "value": "3",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "60.00",
+              "confidence": 0.95
+            }
+          }
+        ],
+        "subtotal": {
+          "value": "100.00",
+          "confidence": 0.95
+        },
+        "tax": {
+          "value": "10.00",
+          "confidence": 0.95
+        },
+        "total": {
+          "value": "110.001",
+          "confidence": 0.95
+        }
+      },
+      "expected": {
+        "schemaValid": true,
+        "ruleCodes": [
+          "M1"
+        ],
+        "issuePath": "/total/value",
+        "tier1": "TIER_2",
+        "tier2": "NEEDS_REVIEW",
+        "reviewApproval": "REJECT"
+      }
+    },
+    {
+      "name": "empty-items",
+      "candidate": {
+        "schemaVersion": "folio-extraction-v1",
+        "supplier": {
+          "value": "Synthetic Sample Supplies",
+          "confidence": 0.95
+        },
+        "invoiceNumber": {
+          "value": "00042-A",
+          "confidence": 0.95
+        },
+        "issueDate": {
+          "value": "2026-12-01",
+          "confidence": 0.95
+        },
+        "dueDate": {
+          "value": "2026-12-31",
+          "confidence": 0.95
+        },
+        "currency": {
+          "value": "USD",
+          "confidence": 0.95
+        },
+        "lineItems": [],
+        "subtotal": {
+          "value": "100.00",
+          "confidence": 0.95
+        },
+        "tax": {
+          "value": "10.00",
+          "confidence": 0.95
+        },
+        "total": {
+          "value": "110.00",
+          "confidence": 0.95
+        }
+      },
+      "expected": {
+        "schemaValid": false,
+        "ruleCodes": [
+          "S1"
+        ],
+        "issuePath": "/lineItems",
+        "tier1": "TIER_2",
+        "tier2": "NEEDS_REVIEW",
+        "reviewApproval": "REJECT"
+      }
+    },
+    {
+      "name": "confidence-at-threshold",
+      "candidate": {
+        "schemaVersion": "folio-extraction-v1",
+        "supplier": {
+          "value": "Synthetic Sample Supplies",
+          "confidence": 0.95
+        },
+        "invoiceNumber": {
+          "value": "00042-A",
+          "confidence": 0.9
+        },
+        "issueDate": {
+          "value": "2026-12-01",
+          "confidence": 0.95
+        },
+        "dueDate": {
+          "value": "2026-12-31",
+          "confidence": 0.95
+        },
+        "currency": {
+          "value": "USD",
+          "confidence": 0.95
+        },
+        "lineItems": [
+          {
+            "description": {
+              "value": "Sample paper",
+              "confidence": 0.95
+            },
+            "quantity": {
+              "value": "2",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "40.00",
+              "confidence": 0.95
+            }
+          },
+          {
+            "description": {
+              "value": "Sample folders",
+              "confidence": 0.95
+            },
+            "quantity": {
+              "value": "3",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "60.00",
+              "confidence": 0.95
+            }
+          }
+        ],
+        "subtotal": {
+          "value": "100.00",
+          "confidence": 0.95
+        },
+        "tax": {
+          "value": "10.00",
+          "confidence": 0.95
+        },
+        "total": {
+          "value": "110.00",
+          "confidence": 0.95
+        }
+      },
+      "expected": {
+        "schemaValid": true,
+        "ruleCodes": [],
+        "issuePath": null,
+        "tier1": "APPROVED",
+        "tier2": "APPROVED",
+        "reviewApproval": "ALLOW_WITH_AUDIT"
+      }
+    },
+    {
+      "name": "low-confidence",
+      "candidate": {
+        "schemaVersion": "folio-extraction-v1",
+        "supplier": {
+          "value": "Synthetic Sample Supplies",
+          "confidence": 0.95
+        },
+        "invoiceNumber": {
+          "value": "00042-A",
+          "confidence": 0.89
+        },
+        "issueDate": {
+          "value": "2026-12-01",
+          "confidence": 0.95
+        },
+        "dueDate": {
+          "value": "2026-12-31",
+          "confidence": 0.95
+        },
+        "currency": {
+          "value": "USD",
+          "confidence": 0.95
+        },
+        "lineItems": [
+          {
+            "description": {
+              "value": "Sample paper",
+              "confidence": 0.95
+            },
+            "quantity": {
+              "value": "2",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "40.00",
+              "confidence": 0.95
+            }
+          },
+          {
+            "description": {
+              "value": "Sample folders",
+              "confidence": 0.95
+            },
+            "quantity": {
+              "value": "3",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "60.00",
+              "confidence": 0.95
+            }
+          }
+        ],
+        "subtotal": {
+          "value": "100.00",
+          "confidence": 0.95
+        },
+        "tax": {
+          "value": "10.00",
+          "confidence": 0.95
+        },
+        "total": {
+          "value": "110.00",
+          "confidence": 0.95
+        }
+      },
+      "expected": {
+        "schemaValid": true,
+        "ruleCodes": [
+          "C1"
+        ],
+        "issuePath": "/invoiceNumber/confidence",
+        "tier1": "NEEDS_REVIEW",
+        "tier2": "NEEDS_REVIEW",
+        "reviewApproval": "ALLOW_WITH_AUDIT"
+      }
+    },
+    {
+      "name": "absent-tax",
+      "candidate": {
+        "schemaVersion": "folio-extraction-v1",
+        "supplier": {
+          "value": "Synthetic Sample Supplies",
+          "confidence": 0.95
+        },
+        "invoiceNumber": {
+          "value": "00042-A",
+          "confidence": 0.95
+        },
+        "issueDate": {
+          "value": "2026-12-01",
+          "confidence": 0.95
+        },
+        "dueDate": {
+          "value": "2026-12-31",
+          "confidence": 0.95
+        },
+        "currency": {
+          "value": "USD",
+          "confidence": 0.95
+        },
+        "lineItems": [
+          {
+            "description": {
+              "value": "Sample paper",
+              "confidence": 0.95
+            },
+            "quantity": {
+              "value": "2",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "40.00",
+              "confidence": 0.95
+            }
+          },
+          {
+            "description": {
+              "value": "Sample folders",
+              "confidence": 0.95
+            },
+            "quantity": {
+              "value": "3",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "60.00",
+              "confidence": 0.95
+            }
+          }
+        ],
+        "subtotal": {
+          "value": "100.00",
+          "confidence": 0.95
+        },
+        "tax": {
+          "value": null,
+          "confidence": 0
+        },
+        "total": {
+          "value": "110.00",
+          "confidence": 0.95
+        }
+      },
+      "expected": {
+        "schemaValid": true,
+        "ruleCodes": [
+          "R1"
+        ],
+        "issuePath": "/tax/value",
+        "tier1": "TIER_2",
+        "tier2": "NEEDS_REVIEW",
+        "reviewApproval": "REJECT"
+      }
+    },
+    {
+      "name": "explicit-zero-tax",
+      "candidate": {
+        "schemaVersion": "folio-extraction-v1",
+        "supplier": {
+          "value": "Synthetic Sample Supplies",
+          "confidence": 0.95
+        },
+        "invoiceNumber": {
+          "value": "00042-A",
+          "confidence": 0.95
+        },
+        "issueDate": {
+          "value": "2026-12-01",
+          "confidence": 0.95
+        },
+        "dueDate": {
+          "value": "2026-12-31",
+          "confidence": 0.95
+        },
+        "currency": {
+          "value": "USD",
+          "confidence": 0.95
+        },
+        "lineItems": [
+          {
+            "description": {
+              "value": "Sample paper",
+              "confidence": 0.95
+            },
+            "quantity": {
+              "value": "2",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "40.00",
+              "confidence": 0.95
+            }
+          },
+          {
+            "description": {
+              "value": "Sample folders",
+              "confidence": 0.95
+            },
+            "quantity": {
+              "value": "3",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "60.00",
+              "confidence": 0.95
+            }
+          }
+        ],
+        "subtotal": {
+          "value": "100.00",
+          "confidence": 0.95
+        },
+        "tax": {
+          "value": "0",
+          "confidence": 0.95
+        },
+        "total": {
+          "value": "100.00",
+          "confidence": 0.95
+        }
+      },
+      "expected": {
+        "schemaValid": true,
+        "ruleCodes": [],
+        "issuePath": null,
+        "tier1": "APPROVED",
+        "tier2": "APPROVED",
+        "reviewApproval": "ALLOW_WITH_AUDIT"
+      }
+    },
+    {
+      "name": "unparseable-money",
+      "candidate": {
+        "schemaVersion": "folio-extraction-v1",
+        "supplier": {
+          "value": "Synthetic Sample Supplies",
+          "confidence": 0.95
+        },
+        "invoiceNumber": {
+          "value": "00042-A",
+          "confidence": 0.95
+        },
+        "issueDate": {
+          "value": "2026-12-01",
+          "confidence": 0.95
+        },
+        "dueDate": {
+          "value": "2026-12-31",
+          "confidence": 0.95
+        },
+        "currency": {
+          "value": "USD",
+          "confidence": 0.95
+        },
+        "lineItems": [
+          {
+            "description": {
+              "value": "Sample paper",
+              "confidence": 0.95
+            },
+            "quantity": {
+              "value": "2",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "40.00",
+              "confidence": 0.95
+            }
+          },
+          {
+            "description": {
+              "value": "Sample folders",
+              "confidence": 0.95
+            },
+            "quantity": {
+              "value": "3",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "60.00",
+              "confidence": 0.95
+            }
+          }
+        ],
+        "subtotal": {
+          "value": "100.00",
+          "confidence": 0.95
+        },
+        "tax": {
+          "value": "10.00",
+          "confidence": 0.95
+        },
+        "total": {
+          "value": "12x",
+          "confidence": 0.95
+        }
+      },
+      "expected": {
+        "schemaValid": false,
+        "ruleCodes": [
+          "S1"
+        ],
+        "issuePath": "/total/value",
+        "tier1": "TIER_2",
+        "tier2": "NEEDS_REVIEW",
+        "reviewApproval": "REJECT"
+      }
+    },
+    {
+      "name": "exponent-money",
+      "candidate": {
+        "schemaVersion": "folio-extraction-v1",
+        "supplier": {
+          "value": "Synthetic Sample Supplies",
+          "confidence": 0.95
+        },
+        "invoiceNumber": {
+          "value": "00042-A",
+          "confidence": 0.95
+        },
+        "issueDate": {
+          "value": "2026-12-01",
+          "confidence": 0.95
+        },
+        "dueDate": {
+          "value": "2026-12-31",
+          "confidence": 0.95
+        },
+        "currency": {
+          "value": "USD",
+          "confidence": 0.95
+        },
+        "lineItems": [
+          {
+            "description": {
+              "value": "Sample paper",
+              "confidence": 0.95
+            },
+            "quantity": {
+              "value": "2",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "40.00",
+              "confidence": 0.95
+            }
+          },
+          {
+            "description": {
+              "value": "Sample folders",
+              "confidence": 0.95
+            },
+            "quantity": {
+              "value": "3",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "60.00",
+              "confidence": 0.95
+            }
+          }
+        ],
+        "subtotal": {
+          "value": "100.00",
+          "confidence": 0.95
+        },
+        "tax": {
+          "value": "10.00",
+          "confidence": 0.95
+        },
+        "total": {
+          "value": "1.1e2",
+          "confidence": 0.95
+        }
+      },
+      "expected": {
+        "schemaValid": false,
+        "ruleCodes": [
+          "S1"
+        ],
+        "issuePath": "/total/value",
+        "tier1": "TIER_2",
+        "tier2": "NEEDS_REVIEW",
+        "reviewApproval": "REJECT"
+      }
+    },
+    {
+      "name": "lower-total-tolerance",
+      "candidate": {
+        "schemaVersion": "folio-extraction-v1",
+        "supplier": {
+          "value": "Synthetic Sample Supplies",
+          "confidence": 0.95
+        },
+        "invoiceNumber": {
+          "value": "00042-A",
+          "confidence": 0.95
+        },
+        "issueDate": {
+          "value": "2026-12-01",
+          "confidence": 0.95
+        },
+        "dueDate": {
+          "value": "2026-12-31",
+          "confidence": 0.95
+        },
+        "currency": {
+          "value": "USD",
+          "confidence": 0.95
+        },
+        "lineItems": [
+          {
+            "description": {
+              "value": "Sample paper",
+              "confidence": 0.95
+            },
+            "quantity": {
+              "value": "2",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "40.00",
+              "confidence": 0.95
+            }
+          },
+          {
+            "description": {
+              "value": "Sample folders",
+              "confidence": 0.95
+            },
+            "quantity": {
+              "value": "3",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "60.00",
+              "confidence": 0.95
+            }
+          }
+        ],
+        "subtotal": {
+          "value": "100.00",
+          "confidence": 0.95
+        },
+        "tax": {
+          "value": "10.00",
+          "confidence": 0.95
+        },
+        "total": {
+          "value": "109.99",
+          "confidence": 0.95
+        }
+      },
+      "expected": {
+        "schemaValid": true,
+        "ruleCodes": [],
+        "issuePath": null,
+        "tier1": "APPROVED",
+        "tier2": "APPROVED",
+        "reviewApproval": "ALLOW_WITH_AUDIT"
+      }
+    },
+    {
+      "name": "below-total-tolerance",
+      "candidate": {
+        "schemaVersion": "folio-extraction-v1",
+        "supplier": {
+          "value": "Synthetic Sample Supplies",
+          "confidence": 0.95
+        },
+        "invoiceNumber": {
+          "value": "00042-A",
+          "confidence": 0.95
+        },
+        "issueDate": {
+          "value": "2026-12-01",
+          "confidence": 0.95
+        },
+        "dueDate": {
+          "value": "2026-12-31",
+          "confidence": 0.95
+        },
+        "currency": {
+          "value": "USD",
+          "confidence": 0.95
+        },
+        "lineItems": [
+          {
+            "description": {
+              "value": "Sample paper",
+              "confidence": 0.95
+            },
+            "quantity": {
+              "value": "2",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "40.00",
+              "confidence": 0.95
+            }
+          },
+          {
+            "description": {
+              "value": "Sample folders",
+              "confidence": 0.95
+            },
+            "quantity": {
+              "value": "3",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "60.00",
+              "confidence": 0.95
+            }
+          }
+        ],
+        "subtotal": {
+          "value": "100.00",
+          "confidence": 0.95
+        },
+        "tax": {
+          "value": "10.00",
+          "confidence": 0.95
+        },
+        "total": {
+          "value": "109.98",
+          "confidence": 0.95
+        }
+      },
+      "expected": {
+        "schemaValid": true,
+        "ruleCodes": [
+          "A2"
+        ],
+        "issuePath": "/total/value",
+        "tier1": "TIER_2",
+        "tier2": "NEEDS_REVIEW",
+        "reviewApproval": "REJECT"
+      }
+    },
+    {
+      "name": "jpy-tolerance-boundary",
+      "candidate": {
+        "schemaVersion": "folio-extraction-v1",
+        "supplier": {
+          "value": "Synthetic Sample Supplies",
+          "confidence": 0.95
+        },
+        "invoiceNumber": {
+          "value": "00042-A",
+          "confidence": 0.95
+        },
+        "issueDate": {
+          "value": "2026-12-01",
+          "confidence": 0.95
+        },
+        "dueDate": {
+          "value": "2026-12-31",
+          "confidence": 0.95
+        },
+        "currency": {
+          "value": "JPY",
+          "confidence": 0.95
+        },
+        "lineItems": [
+          {
+            "description": {
+              "value": "Sample paper",
+              "confidence": 0.95
+            },
+            "quantity": {
+              "value": "2",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "40",
+              "confidence": 0.95
+            }
+          },
+          {
+            "description": {
+              "value": "Sample folders",
+              "confidence": 0.95
+            },
+            "quantity": {
+              "value": "3",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "60",
+              "confidence": 0.95
+            }
+          }
+        ],
+        "subtotal": {
+          "value": "100",
+          "confidence": 0.95
+        },
+        "tax": {
+          "value": "10",
+          "confidence": 0.95
+        },
+        "total": {
+          "value": "111",
+          "confidence": 0.95
+        }
+      },
+      "expected": {
+        "schemaValid": true,
+        "ruleCodes": [],
+        "issuePath": null,
+        "tier1": "APPROVED",
+        "tier2": "APPROVED",
+        "reviewApproval": "ALLOW_WITH_AUDIT"
+      }
+    },
+    {
+      "name": "jpy-tolerance-outside",
+      "candidate": {
+        "schemaVersion": "folio-extraction-v1",
+        "supplier": {
+          "value": "Synthetic Sample Supplies",
+          "confidence": 0.95
+        },
+        "invoiceNumber": {
+          "value": "00042-A",
+          "confidence": 0.95
+        },
+        "issueDate": {
+          "value": "2026-12-01",
+          "confidence": 0.95
+        },
+        "dueDate": {
+          "value": "2026-12-31",
+          "confidence": 0.95
+        },
+        "currency": {
+          "value": "JPY",
+          "confidence": 0.95
+        },
+        "lineItems": [
+          {
+            "description": {
+              "value": "Sample paper",
+              "confidence": 0.95
+            },
+            "quantity": {
+              "value": "2",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "40",
+              "confidence": 0.95
+            }
+          },
+          {
+            "description": {
+              "value": "Sample folders",
+              "confidence": 0.95
+            },
+            "quantity": {
+              "value": "3",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "60",
+              "confidence": 0.95
+            }
+          }
+        ],
+        "subtotal": {
+          "value": "100",
+          "confidence": 0.95
+        },
+        "tax": {
+          "value": "10",
+          "confidence": 0.95
+        },
+        "total": {
+          "value": "112",
+          "confidence": 0.95
+        }
+      },
+      "expected": {
+        "schemaValid": true,
+        "ruleCodes": [
+          "A2"
+        ],
+        "issuePath": "/total/value",
+        "tier1": "TIER_2",
+        "tier2": "NEEDS_REVIEW",
+        "reviewApproval": "REJECT"
+      }
+    },
+    {
+      "name": "kwd-tolerance-boundary",
+      "candidate": {
+        "schemaVersion": "folio-extraction-v1",
+        "supplier": {
+          "value": "Synthetic Sample Supplies",
+          "confidence": 0.95
+        },
+        "invoiceNumber": {
+          "value": "00042-A",
+          "confidence": 0.95
+        },
+        "issueDate": {
+          "value": "2026-12-01",
+          "confidence": 0.95
+        },
+        "dueDate": {
+          "value": "2026-12-31",
+          "confidence": 0.95
+        },
+        "currency": {
+          "value": "KWD",
+          "confidence": 0.95
+        },
+        "lineItems": [
+          {
+            "description": {
+              "value": "Sample paper",
+              "confidence": 0.95
+            },
+            "quantity": {
+              "value": "2",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "40",
+              "confidence": 0.95
+            }
+          },
+          {
+            "description": {
+              "value": "Sample folders",
+              "confidence": 0.95
+            },
+            "quantity": {
+              "value": "3",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "60",
+              "confidence": 0.95
+            }
+          }
+        ],
+        "subtotal": {
+          "value": "100",
+          "confidence": 0.95
+        },
+        "tax": {
+          "value": "10",
+          "confidence": 0.95
+        },
+        "total": {
+          "value": "110.001",
+          "confidence": 0.95
+        }
+      },
+      "expected": {
+        "schemaValid": true,
+        "ruleCodes": [],
+        "issuePath": null,
+        "tier1": "APPROVED",
+        "tier2": "APPROVED",
+        "reviewApproval": "ALLOW_WITH_AUDIT"
+      }
+    },
+    {
+      "name": "kwd-tolerance-outside",
+      "candidate": {
+        "schemaVersion": "folio-extraction-v1",
+        "supplier": {
+          "value": "Synthetic Sample Supplies",
+          "confidence": 0.95
+        },
+        "invoiceNumber": {
+          "value": "00042-A",
+          "confidence": 0.95
+        },
+        "issueDate": {
+          "value": "2026-12-01",
+          "confidence": 0.95
+        },
+        "dueDate": {
+          "value": "2026-12-31",
+          "confidence": 0.95
+        },
+        "currency": {
+          "value": "KWD",
+          "confidence": 0.95
+        },
+        "lineItems": [
+          {
+            "description": {
+              "value": "Sample paper",
+              "confidence": 0.95
+            },
+            "quantity": {
+              "value": "2",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "40",
+              "confidence": 0.95
+            }
+          },
+          {
+            "description": {
+              "value": "Sample folders",
+              "confidence": 0.95
+            },
+            "quantity": {
+              "value": "3",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "60",
+              "confidence": 0.95
+            }
+          }
+        ],
+        "subtotal": {
+          "value": "100",
+          "confidence": 0.95
+        },
+        "tax": {
+          "value": "10",
+          "confidence": 0.95
+        },
+        "total": {
+          "value": "110.002",
+          "confidence": 0.95
+        }
+      },
+      "expected": {
+        "schemaValid": true,
+        "ruleCodes": [
+          "A2"
+        ],
+        "issuePath": "/total/value",
+        "tier1": "TIER_2",
+        "tier2": "NEEDS_REVIEW",
+        "reviewApproval": "REJECT"
+      }
+    },
+    {
+      "name": "low-line-description",
+      "candidate": {
+        "schemaVersion": "folio-extraction-v1",
+        "supplier": {
+          "value": "Synthetic Sample Supplies",
+          "confidence": 0.95
+        },
+        "invoiceNumber": {
+          "value": "00042-A",
+          "confidence": 0.95
+        },
+        "issueDate": {
+          "value": "2026-12-01",
+          "confidence": 0.95
+        },
+        "dueDate": {
+          "value": "2026-12-31",
+          "confidence": 0.95
+        },
+        "currency": {
+          "value": "USD",
+          "confidence": 0.95
+        },
+        "lineItems": [
+          {
+            "description": {
+              "value": "Sample paper",
+              "confidence": 0.95
+            },
+            "quantity": {
+              "value": "2",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "40.00",
+              "confidence": 0.95
+            }
+          },
+          {
+            "description": {
+              "value": "Sample folders",
+              "confidence": 0.89
+            },
+            "quantity": {
+              "value": "3",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "60.00",
+              "confidence": 0.95
+            }
+          }
+        ],
+        "subtotal": {
+          "value": "100.00",
+          "confidence": 0.95
+        },
+        "tax": {
+          "value": "10.00",
+          "confidence": 0.95
+        },
+        "total": {
+          "value": "110.00",
+          "confidence": 0.95
+        }
+      },
+      "expected": {
+        "schemaValid": true,
+        "ruleCodes": [
+          "C1"
+        ],
+        "issuePath": "/lineItems/1/description/confidence",
+        "tier1": "NEEDS_REVIEW",
+        "tier2": "NEEDS_REVIEW",
+        "reviewApproval": "ALLOW_WITH_AUDIT"
+      }
+    },
+    {
+      "name": "line-confidence-at-threshold",
+      "candidate": {
+        "schemaVersion": "folio-extraction-v1",
+        "supplier": {
+          "value": "Synthetic Sample Supplies",
+          "confidence": 0.95
+        },
+        "invoiceNumber": {
+          "value": "00042-A",
+          "confidence": 0.95
+        },
+        "issueDate": {
+          "value": "2026-12-01",
+          "confidence": 0.95
+        },
+        "dueDate": {
+          "value": "2026-12-31",
+          "confidence": 0.95
+        },
+        "currency": {
+          "value": "USD",
+          "confidence": 0.95
+        },
+        "lineItems": [
+          {
+            "description": {
+              "value": "Sample paper",
+              "confidence": 0.95
+            },
+            "quantity": {
+              "value": "2",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "40.00",
+              "confidence": 0.95
+            }
+          },
+          {
+            "description": {
+              "value": "Sample folders",
+              "confidence": 0.9
+            },
+            "quantity": {
+              "value": "3",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "60.00",
+              "confidence": 0.95
+            }
+          }
+        ],
+        "subtotal": {
+          "value": "100.00",
+          "confidence": 0.95
+        },
+        "tax": {
+          "value": "10.00",
+          "confidence": 0.95
+        },
+        "total": {
+          "value": "110.00",
+          "confidence": 0.95
+        }
+      },
+      "expected": {
+        "schemaValid": true,
+        "ruleCodes": [],
+        "issuePath": null,
+        "tier1": "APPROVED",
+        "tier2": "APPROVED",
+        "reviewApproval": "ALLOW_WITH_AUDIT"
+      }
+    },
+    {
+      "name": "line-confidence-just-below",
+      "candidate": {
+        "schemaVersion": "folio-extraction-v1",
+        "supplier": {
+          "value": "Synthetic Sample Supplies",
+          "confidence": 0.95
+        },
+        "invoiceNumber": {
+          "value": "00042-A",
+          "confidence": 0.95
+        },
+        "issueDate": {
+          "value": "2026-12-01",
+          "confidence": 0.95
+        },
+        "dueDate": {
+          "value": "2026-12-31",
+          "confidence": 0.95
+        },
+        "currency": {
+          "value": "USD",
+          "confidence": 0.95
+        },
+        "lineItems": [
+          {
+            "description": {
+              "value": "Sample paper",
+              "confidence": 0.95
+            },
+            "quantity": {
+              "value": "2",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "40.00",
+              "confidence": 0.95
+            }
+          },
+          {
+            "description": {
+              "value": "Sample folders",
+              "confidence": 0.8999
+            },
+            "quantity": {
+              "value": "3",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "60.00",
+              "confidence": 0.95
+            }
+          }
+        ],
+        "subtotal": {
+          "value": "100.00",
+          "confidence": 0.95
+        },
+        "tax": {
+          "value": "10.00",
+          "confidence": 0.95
+        },
+        "total": {
+          "value": "110.00",
+          "confidence": 0.95
+        }
+      },
+      "expected": {
+        "schemaValid": true,
+        "ruleCodes": [
+          "C1"
+        ],
+        "issuePath": "/lineItems/1/description/confidence",
+        "tier1": "NEEDS_REVIEW",
+        "tier2": "NEEDS_REVIEW",
+        "reviewApproval": "ALLOW_WITH_AUDIT"
+      }
+    },
+    {
+      "name": "null-line-confidence",
+      "candidate": {
+        "schemaVersion": "folio-extraction-v1",
+        "supplier": {
+          "value": "Synthetic Sample Supplies",
+          "confidence": 0.95
+        },
+        "invoiceNumber": {
+          "value": "00042-A",
+          "confidence": 0.95
+        },
+        "issueDate": {
+          "value": "2026-12-01",
+          "confidence": 0.95
+        },
+        "dueDate": {
+          "value": "2026-12-31",
+          "confidence": 0.95
+        },
+        "currency": {
+          "value": "USD",
+          "confidence": 0.95
+        },
+        "lineItems": [
+          {
+            "description": {
+              "value": "Sample paper",
+              "confidence": 0.95
+            },
+            "quantity": {
+              "value": "2",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "40.00",
+              "confidence": 0.95
+            }
+          },
+          {
+            "description": {
+              "value": "Sample folders",
+              "confidence": null
+            },
+            "quantity": {
+              "value": "3",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "60.00",
+              "confidence": 0.95
+            }
+          }
+        ],
+        "subtotal": {
+          "value": "100.00",
+          "confidence": 0.95
+        },
+        "tax": {
+          "value": "10.00",
+          "confidence": 0.95
+        },
+        "total": {
+          "value": "110.00",
+          "confidence": 0.95
+        }
+      },
+      "expected": {
+        "schemaValid": false,
+        "ruleCodes": [
+          "S1"
+        ],
+        "issuePath": "/lineItems/1/description/confidence",
+        "tier1": "TIER_2",
+        "tier2": "NEEDS_REVIEW",
+        "reviewApproval": "REJECT"
+      }
+    },
+    {
+      "name": "string-line-confidence",
+      "candidate": {
+        "schemaVersion": "folio-extraction-v1",
+        "supplier": {
+          "value": "Synthetic Sample Supplies",
+          "confidence": 0.95
+        },
+        "invoiceNumber": {
+          "value": "00042-A",
+          "confidence": 0.95
+        },
+        "issueDate": {
+          "value": "2026-12-01",
+          "confidence": 0.95
+        },
+        "dueDate": {
+          "value": "2026-12-31",
+          "confidence": 0.95
+        },
+        "currency": {
+          "value": "USD",
+          "confidence": 0.95
+        },
+        "lineItems": [
+          {
+            "description": {
+              "value": "Sample paper",
+              "confidence": 0.95
+            },
+            "quantity": {
+              "value": "2",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "40.00",
+              "confidence": 0.95
+            }
+          },
+          {
+            "description": {
+              "value": "Sample folders",
+              "confidence": "0.95"
+            },
+            "quantity": {
+              "value": "3",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "60.00",
+              "confidence": 0.95
+            }
+          }
+        ],
+        "subtotal": {
+          "value": "100.00",
+          "confidence": 0.95
+        },
+        "tax": {
+          "value": "10.00",
+          "confidence": 0.95
+        },
+        "total": {
+          "value": "110.00",
+          "confidence": 0.95
+        }
+      },
+      "expected": {
+        "schemaValid": false,
+        "ruleCodes": [
+          "S1"
+        ],
+        "issuePath": "/lineItems/1/description/confidence",
+        "tier1": "TIER_2",
+        "tier2": "NEEDS_REVIEW",
+        "reviewApproval": "REJECT"
+      }
+    },
+    {
+      "name": "zero-line-confidence",
+      "candidate": {
+        "schemaVersion": "folio-extraction-v1",
+        "supplier": {
+          "value": "Synthetic Sample Supplies",
+          "confidence": 0.95
+        },
+        "invoiceNumber": {
+          "value": "00042-A",
+          "confidence": 0.95
+        },
+        "issueDate": {
+          "value": "2026-12-01",
+          "confidence": 0.95
+        },
+        "dueDate": {
+          "value": "2026-12-31",
+          "confidence": 0.95
+        },
+        "currency": {
+          "value": "USD",
+          "confidence": 0.95
+        },
+        "lineItems": [
+          {
+            "description": {
+              "value": "Sample paper",
+              "confidence": 0.95
+            },
+            "quantity": {
+              "value": "2",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "40.00",
+              "confidence": 0.95
+            }
+          },
+          {
+            "description": {
+              "value": "Sample folders",
+              "confidence": 0
+            },
+            "quantity": {
+              "value": "3",
+              "confidence": 0.95
+            },
+            "unitPrice": {
+              "value": "20.00",
+              "confidence": 0.95
+            },
+            "amount": {
+              "value": "60.00",
+              "confidence": 0.95
+            }
+          }
+        ],
+        "subtotal": {
+          "value": "100.00",
+          "confidence": 0.95
+        },
+        "tax": {
+          "value": "10.00",
+          "confidence": 0.95
+        },
+        "total": {
+          "value": "110.00",
+          "confidence": 0.95
+        }
+      },
+      "expected": {
+        "schemaValid": true,
+        "ruleCodes": [
+          "C1"
+        ],
+        "issuePath": "/lineItems/1/description/confidence",
+        "tier1": "NEEDS_REVIEW",
+        "tier2": "NEEDS_REVIEW",
+        "reviewApproval": "ALLOW_WITH_AUDIT"
+      }
+    }
+  ]
+}

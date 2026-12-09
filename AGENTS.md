@@ -18,12 +18,14 @@ not implemented behavior. Recheck the checkout as implementation progresses.
 1. [README.md](README.md): product summary.
 2. [Architecture](docs/architecture/README.md): consolidated design, requirement
    traceability, reliability invariants, evaluation policy and open decisions.
-3. [Tickets](docs/tickets/tickets.md): FOL/PLAT work items, dependencies and
+   The [proposed extraction contract](docs/architecture/extraction-contract.md) includes
+   a design-only JSON Schema and synthetic fixtures; runtime tooling is still absent.
+3. [Tickets](docs/tickets/tickets.md): FOL work items and linked authoritative PLT platform issues, dependencies and
    acceptance criteria. Read the relevant ticket before implementing a feature.
-4. [AI-assisted development log](docs/ai-assisted-development-log.md): currently
-   a heading-only log; record substantive AI-assisted work as the project evolves.
-5. `docs/adr/`: reserved for decision records; check for new decisions before
-   changing architecture.
+4. [AI-assisted development log](docs/ai-assisted-development-log.md): record substantive AI-assisted work as the project evolves.
+5. `docs/adr/`: check decision records before changing architecture, including
+   [ADR-006](docs/adr/006-document-preprocessing.md). Its image-based preprocessing
+   direction is user-selected; limits and gateway compatibility remain proposed/unverified.
 
 The architecture distinguishes Required, Diagram-backed, Proposed, Not specified
 and Implemented evidence. Preserve those distinctions in code reviews and docs.
@@ -31,11 +33,13 @@ The source SRS and platform PDFs are referenced there but are not tracked here;
 do not assume their machine-local paths are available.
 
 Use the consolidated architecture's alignment decisions when interpreting older
-ticket text. For example, the enumerated requirements contain 17 Must and 5
-Should items despite an older summary saying 18 Must. Some tickets refer to
-future `docs/design/` files; the current architecture lives in
-`docs/architecture/README.md`. Flag unresolved conflicts rather than silently
-inventing a requirement or claiming a proposal has been approved.
+ticket text. The SRS has 22 functional requirements: 18 Must and 4 Should; the
+previous 17/5 statement was a documentation counting error, not an SRS conflict.
+Current design documents live in `docs/architecture/`; historical `docs/design/`
+paths in ticket plans are not proof those deliverables exist. The sole platform
+backlog is Triad-Weave/Platform PLT-01–21; use the verified dependency register in
+the tickets, not retired PLAT-001–008 planning groups. Preserve proposed versus
+approved/implemented status and flag unresolved conflicts honestly.
 
 ## Repository map and intended stack
 
@@ -71,7 +75,8 @@ shared packages. Browser bundles must not include Prisma or service credentials.
   after the commit. Extraction runs asynchronously, outside the HTTP request.
 - Identical-file uploads return the existing invoice without new processing.
   Enforce deduplication durably, including concurrent submissions; an in-memory
-  check is insufficient. Hash algorithm and deduplication scope need decisions.
+  check is insufficient. The proposed key is SHA-256 within the single Folio access domain; see the
+  architecture ERD and transaction constraints before implementation.
 - Tier 1 runs first. Schema or business-rule failure triggers one Tier 2 attempt.
   If that fails validation, route to review. A valid but low-confidence result
   goes directly to review; it does not trigger Tier 2.
@@ -87,7 +92,8 @@ shared packages. Browser bundles must not include Prisma or service credentials.
   external model call/charge.
 - Human review is oldest first, shows original and extracted fields with reasons,
   and records who changed what and when. Dataset promotion is an explicit action
-  separate from correction and approval.
+  separate from correction and approval. Reviewer actors come from authenticated
+  local sessions, never request-supplied IDs; integration API keys cannot approve.
 
 ## Platform and data boundaries
 
@@ -112,7 +118,11 @@ Queue messages carry document references rather than document bytes.
 The planned labelled dataset has at least 60 invoices, including at least 40
 generated invoices; the remainder are manually labelled public samples. Labelled
 invoices must never be prompt examples. Preserve provenance, dataset versions and
-split membership, and keep ground truth out of extraction inputs.
+split membership, and keep ground truth out of extraction inputs. Freeze the
+20-invoice held-out set and score development data before tuning prompts, selecting
+models for accuracy or calibrating confidence. Start real CI comparison smoke in
+G2, aim for the complete 20-case gate around G3, and demonstrate a blocked PR in G4.
+These earlier CI checkpoints are planning decisions, not new SRS gate deadlines.
 
 For prompt, schema or model-configuration changes, the required gate compares a
 20-invoice subset against main. Fail if field accuracy drops **more than 2
